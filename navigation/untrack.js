@@ -180,8 +180,8 @@
 		 * E.g. https://www.instagram.com/reels/DePb6WLuVae/
 		 *    → https://www.instagram.com/p/DePb6WLuVae/
 		 */
-		'a[href^="https://www.instagram.com/reels/"]:not([href="https://www.instagram.com/reels/"]):not([href^="https://www.instagram.com/reels/audio/"])': a => {
-			a.pathname = a.pathname.replace(/^\/reels\//, '/p/');
+		'a[href^="https://www.instagram.com/reels/"]:not([href="https://www.instagram.com/reels/"]):not([href^="https://www.instagram.com/reels/audio/"]), a[href^="https://www.instagram.com/reel/"]': a => {
+			a.pathname = a.pathname.replace(/^\/reels?\//, '/p/');
 		},
 
 		/* Instagram: rewrite reels URLs to normal URLS. Part 2: profile links.
