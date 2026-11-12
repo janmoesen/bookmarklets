@@ -643,4 +643,30 @@
 			a.removeAttribute('title');
 		}
 	});
+
+	/* Show the dates for the weekly activity interval bars on an athlete’s
+	 * profile as tooltips. (Because Strava does not consistently highlight
+	 * the currently shown week, which is annoying.) */
+	document.querySelectorAll('a[href*="/athletes/"][href*="#interval"][href*="interval_type=week"]:not([title])').forEach(a => {
+		const url = new URL(a.href.replace(/#interval/, ''));
+		if (!url.searchParams.has('interval')) {
+			return;
+		}
+
+		const week = url.searchParams.get('interval');
+		let matches = week.match(/^(?<year>20\d\d)(?<week>\d\d)$/);
+		if (!matches) {
+			return;
+		}
+
+		const year = parseInt(matches.groups.year, 10);
+		const weekOfYear = parseInt(matches.groups.week, 10);
+
+		const firstOfYear = new Temporal.PlainDate(year, 1, 1);
+		const intervalDate = firstOfYear.add({weeks: weekOfYear - 1});
+		const mondayOfWeek = intervalDate.subtract({days: intervalDate.dayOfWeek - 1});
+		const sundayOfWeek = intervalDate.add({days: 7 - intervalDate.dayOfWeek});
+
+		a.title = `${mondayOfWeek} – ${sundayOfWeek}`;
+	});
 })();
