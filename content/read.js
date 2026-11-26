@@ -247,6 +247,14 @@
 			max-height: 1.4em;
 		}
 
+		/* --- Limit avatar dimensions -------------------------------- */
+
+		img[class*="author"],
+		img[class*="avatar"] {
+			max-width: 10em;
+			max-height: 10em;
+		}
+
 		/* --- Make everything scrollable ------------------------------- */
 
 		[style*="position: fixed"],
