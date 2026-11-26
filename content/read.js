@@ -949,7 +949,7 @@
 
 				mutations.forEach(function(mutation) {
 					/* Delete `STYLE` elements. */
-					if (mutation.target.tagName?.toLowerCase() === 'style') {
+					if (mutation.target.tagName?.toLowerCase() === 'style' && !mutation.target.xxxJanReadableAllowStyle) {
 						console.log('Readable++: removing STYLE element added while in Readable++ mode: ', mutation.target);
 						mutation.target.remove();
 

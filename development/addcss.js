@@ -69,7 +69,16 @@
 	}
 
 	if (s) {
-		(document.head || document.body || document.documentElement).appendChild(document.createElementNS('http://www.w3.org/1999/xhtml', 'style')).textContent = s;
+		/* Add the CSS to a new STYLE element. */
+		const style = document.createElementNS('http://www.w3.org/1999/xhtml', 'style');
+		style.textContent = s;
+
+		/* Allow adding CSS even when in “Readable++” mode
+		 * (see the `content/read.js` bookmarklet). */
+		style.xxxJanReadableAllowStyle = true;
+
+		/* Add the STYLE element to the document, wherever it fits. */
+		(document.head || document.body || document.documentElement).appendChild(style);
 
 		/* Recurse for frames and iframes. */
 		try {
