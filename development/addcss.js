@@ -69,8 +69,20 @@
 	}
 
 	if (s) {
+		/* Get rid of previously-added STYLE elements: `addcss --clear`. */
+		const clearMatches = s.match(/^\s*--clear(?<tail>\s+\S.*)?/);
+		if (clearMatches) {
+			document.querySelectorAll('style.xxxJanAddcss').forEach(style => style.remove());
+
+			s = (clearMatches.groups.tail ?? '').trim();
+			if (s === '') {
+				return;
+			}
+		}
+
 		/* Add the CSS to a new STYLE element. */
 		const style = document.createElementNS('http://www.w3.org/1999/xhtml', 'style');
+		style.classList.add('xxxJanAddcss');
 		style.textContent = s;
 
 		/* Allow adding CSS even when in “Readable++” mode
