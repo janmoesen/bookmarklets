@@ -31,7 +31,7 @@
 		processed.add(document);
 
 		/* Process all IFRAMEs. */
-		Array.from(document.querySelectorAll('iframe:not(#xxxJanConsole)')).forEach(iframe => {
+		Array.from(document.querySelectorAll('iframe')).forEach(iframe => {
 			let shouldDelete = false;
 			try {
 				shouldDelete = iframe.contentDocument === null || iframe.src === '';

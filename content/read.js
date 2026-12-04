@@ -584,13 +584,6 @@
 		.scrollmagic-pin-spacer {
 			display: none;
 		}
-
-		/* --- Always hide our IFRAME used to restore console.log ------- */
-
-		#xxxJanConsole {
-			display: none;
-		}
-
 	`;
 
 	/* The attributes to disable. */
@@ -965,7 +958,7 @@
 					}
 
 					/* Delete `style` attributes. */
-					if (!mutation.target.hasAttribute('style') || mutation.target.id === 'xxxJanConsole' || mutation.target.xxxJanReadableAllowStyle) {
+					if (!mutation.target.hasAttribute('style') || mutation.target.xxxJanReadableAllowStyle) {
 						return;
 					}
 
