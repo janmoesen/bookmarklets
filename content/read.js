@@ -778,13 +778,9 @@
 
 	/* The main function. */
 	(function execute(document) {
-		function toArray(arrayLike) {
-			return Array.prototype.slice.call(arrayLike);
-		}
-
-		var all = toArray(document.getElementsByTagName('*')),
+		var all = document.querySelectorAll('*'),
 		    ourStyleSheet = document.getElementById('jancss'),
-		    allStyleSheets = toArray(document.styleSheets),
+		    allStyleSheets = Array.from(document.styleSheets),
 		    prettyPrintStyleSheet,
 		    matches;
 
@@ -966,7 +962,7 @@
 		 * generic lazy-loading attributes below, and needs special handling
 		 * because it specifies multiple sources in one attribute.
 		 */
-		toArray(document.querySelectorAll('img.b-lazy[data-src*="|"]')).forEach(function (img) {
+		document.querySelectorAll('img.b-lazy[data-src*="|"]').forEach(function (img) {
 			var attribute = 'data-src';
 			var sources = img.getAttribute(attribute).split('|');
 			img.src = sources.pop();
@@ -978,7 +974,7 @@
 		 * because it would reset the images to blank when scrolling after
 		 * Readable++ has been applied.
 		 */
-		toArray(document.querySelectorAll('img[data-src] + noscript')).forEach(function (noscript) {
+		document.querySelectorAll('img[data-src] + noscript').forEach(function (noscript) {
 			var img = noscript.previousElementSibling;
 
 			var placeholder = img.previousElementSibling;
@@ -999,7 +995,7 @@
 			'data-full-src',
 			'data-src'
 		].forEach(function (attribute) {
-			toArray(document.querySelectorAll('img[' + attribute + ']')).forEach(function (img) {
+			document.querySelectorAll('img[' + attribute + ']').forEach(function (img) {
 				img.src = img.getAttribute(attribute);
 				img.removeAttribute(attribute);
 			});
@@ -1015,7 +1011,7 @@
 		 * for social sharing by showing an icon or logo or whatnot"
 		 * (e.g. <li><a href="#"><span class="icon-fb"></span></a></li>).
 		 */
-		toArray(document.querySelectorAll('li :empty:not(img):not(input)')).forEach(function (elem) {
+		document.querySelectorAll('li :empty:not(img):not(input)').forEach(function (elem) {
 			elem = elem.closest('li');
 
 			if (elem.textContent.trim() === '' && !elem.querySelector('img, input'))
@@ -1025,7 +1021,7 @@
 		});
 
 		/* Remove known-bad elements. */
-		toArray(document.querySelectorAll(elementsToRemoveSelectors.join(', '))).forEach(function (element) {
+		document.querySelectorAll(elementsToRemoveSelectors.join(', ')).forEach(function (element) {
 			element.remove();
 		});
 
@@ -1047,7 +1043,7 @@
 				var targetCell = e.target, nthChild = targetCell.cellIndex + 1, table = targetCell.closest('table');
 
 				var activeColumnClassName = 'jancss-active-col';
-				toArray(table.querySelectorAll('td:nth-child(' + nthChild + ')')).forEach(function (cell) {
+				table.querySelectorAll('td:nth-child(' + nthChild + ')').forEach(function (cell) {
 					if (e.type === 'mouseenter') {
 						cell.classList.add(activeColumnClassName);
 					} else {
@@ -1057,7 +1053,7 @@
 			}
 
 			/* Check which tables are used for data instead of layout. */
-			toArray(document.querySelectorAll('table')).forEach(function (table) {
+			document.querySelectorAll('table').forEach(function (table) {
 				var isTableForData = true;
 
 				/* Are there any nested tables? */
@@ -1078,7 +1074,7 @@
 				/* If the table has several rows, look whether they are consistent in their number of cells. */
 				else if (table.rows.length > 3) {
 					var numCellsPerRow = [];
-					toArray(table.rows).forEach(function (row) {
+					Array.from(table.rows).forEach(function (row) {
 						if (numCellsPerRow.indexOf(row.cells.length) === -1) {
 							numCellsPerRow.push(row.cells.length);
 						}
@@ -1136,7 +1132,7 @@
 
 			/* Add some classes to layout elements that have been used for structure. */
 			layoutElementsForStructureSelectors.forEach(function (selector) {
-				toArray(document.querySelectorAll(selector)).forEach(function (elem) {
+				document.querySelectorAll(selector).forEach(function (elem) {
 					if (elem.tagName.toLowerCase() !== 'b') {
 						elem = elem.previousElementSibling;
 					}
@@ -1196,7 +1192,7 @@
 
 			/* Restore the inline styles for certain code highlighters. */
 			var disabledStyleAttr = 'jancss-style';
-			toArray(document.querySelectorAll('.wp_syntax [' + disabledStyleAttr + ']')).forEach(function (elem) {
+			document.querySelectorAll('.wp_syntax [' + disabledStyleAttr + ']').forEach(function (elem) {
 				elem.setAttribute('style', elem.getAttribute(disabledStyleAttr));
 				elem.removeAttribute(disabledStyleAttr);
 			});
@@ -1240,7 +1236,7 @@
 			var normalizedPageTitle = normalizeText(document.title);
 
 			headerSelectors.forEach(function (selector) {
-				toArray(document.querySelectorAll(selector)).forEach(function (element) {
+				document.querySelectorAll(selector).forEach(function (element) {
 					var normalizedText = normalizeText(element.textContent);
 
 					/* Make sure the element has text. */
