@@ -983,12 +983,12 @@
 
 			var placeholder = img.previousElementSibling;
 			if (placeholder && placeholder.tagName.toLowerCase() === 'svg') {
-				placeholder.parentNode.removeChild(placeholder);
+				placeholder.remove();
 			}
 
 			img.outerHTML = noscript.textContent;
 
-			noscript.parentNode.removeChild(noscript);
+			noscript.remove();
 		});
 
 		/* Load images that are supposed to be loaded lazily. */
@@ -1016,9 +1016,7 @@
 		 * (e.g. <li><a href="#"><span class="icon-fb"></span></a></li>).
 		 */
 		toArray(document.querySelectorAll('li :empty:not(img):not(input)')).forEach(function (elem) {
-			while (elem.tagName && elem.tagName.toLowerCase() !== 'li') {
-				elem = elem.parentNode;
-			}
+			elem = elem.closest('li');
 
 			if (elem.textContent.trim() === '' && !elem.querySelector('img, input'))
 			{
@@ -1028,7 +1026,7 @@
 
 		/* Remove known-bad elements. */
 		toArray(document.querySelectorAll(elementsToRemoveSelectors.join(', '))).forEach(function (element) {
-			element.parentNode.removeChild(element);
+			element.remove();
 		});
 
 		/* The first time this bookmarklet is called, add our style sheet and
@@ -1046,10 +1044,7 @@
 					return;
 				}
 
-				var targetCell = e.target, nthChild = targetCell.cellIndex + 1, table = targetCell.parentNode;
-				while (table && table.tagName.toLowerCase() !== 'table') {
-					table = table.parentNode;
-				}
+				var targetCell = e.target, nthChild = targetCell.cellIndex + 1, table = targetCell.closest('table');
 
 				var activeColumnClassName = 'jancss-active-col';
 				toArray(table.querySelectorAll('td:nth-child(' + nthChild + ')')).forEach(function (cell) {
