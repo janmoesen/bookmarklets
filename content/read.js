@@ -778,19 +778,6 @@
 
 	/* The main function. */
 	(function execute(document) {
-		function addClass(element, classNames) {
-			/* HTMLElement.classList does not work on iOS 4's Safari, so this is a fallback. */
-			classNames.split(/\s+/).forEach(function (className) {
-				element.className = ((' ' + element.className + ' ').replace(' ' + className.trim() + ' ', '') + ' ' + className).trim();
-			});
-		}
-
-		function removeClass(element, classNames) {
-			classNames.split(/\s+/).forEach(function (className) {
-				element.className = (' ' + element.className + ' ').replace(' ' + className.trim() + ' ', '').trim();
-			});
-		}
-
 		function toArray(arrayLike) {
 			return Array.prototype.slice.call(arrayLike);
 		}
@@ -1035,7 +1022,7 @@
 
 			if (elem.textContent.trim() === '' && !elem.querySelector('img, input'))
 			{
-				addClass(elem, 'jancss-emptyish');
+				elem.classList.add('jancss-emptyish');
 			}
 		});
 
@@ -1067,9 +1054,9 @@
 				var activeColumnClassName = 'jancss-active-col';
 				toArray(table.querySelectorAll('td:nth-child(' + nthChild + ')')).forEach(function (cell) {
 					if (e.type === 'mouseenter') {
-						addClass(cell, activeColumnClassName);
+						cell.classList.add(activeColumnClassName);
 					} else {
-						removeClass(cell, activeColumnClassName);
+						cell.classList.remove(activeColumnClassName);
 					}
 				});
 			}
@@ -1116,11 +1103,11 @@
 				}
 
 				if (isTableForData) {
-					addClass(table, 'jancss-probably-for-data');
+					table.classList.add('jancss-probably-for-data');
 					table.addEventListener('mouseenter', columnMouseHandler, true);
 					table.addEventListener('mouseleave', columnMouseHandler, true);
 				} else {
-					addClass(table, 'jancss-probably-for-layout');
+					table.classList.add('jancss-probably-for-layout');
 				}
 			});
 
@@ -1148,7 +1135,7 @@
 				var xPathResult = document.evaluate(selector, document, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
 				for (var i = 0; i < xPathResult.snapshotLength; i++) {
 					var elem = xPathResult.snapshotItem(i);
-					addClass(elem, 'jancss-probably-layout');
+					elem.classList.add('jancss-probably-layout');
 				}
 			});
 
@@ -1159,7 +1146,7 @@
 						elem = elem.previousElementSibling;
 					}
 
-					addClass(elem, 'jancss-probably-structure');
+					elem.classList.add('jancss-probably-structure');
 				});
 			});
 		}
